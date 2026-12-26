@@ -1,0 +1,34 @@
+name: Sticky
+options: { bundleIdPrefix: app.sticky, deploymentTarget: { macOS: "15.0" } }
+targets:
+  Sticky:
+    type: application
+    platform: macOS
+    sources: [Sources, { path: Resources, buildPhase: resources }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.sticky.desktop
+        SWIFT_VERSION: "5.0"
+        SWIFT_OPTIMIZATION_LEVEL: "-O"
+        CODE_SIGNING_ALLOWED: NO
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Sticky
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleIconFile: AppIcon
+        LSUIElement: true
+        NSDesktopFolderUsageDescription: Notes you drag out of the Trash onto the desktop come back to life.
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: app.sticky.note
+            UTTypeDescription: Crumpled sticky note
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification: { public.filename-extension: [sticky] }
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Crumpled sticky note
+            CFBundleTypeRole: Editor
+            LSHandlerRank: Owner
+            LSItemContentTypes: [app.sticky.note]

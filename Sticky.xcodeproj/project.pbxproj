@@ -1,0 +1,415 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0ABA01CACD7BCC8505C41CC3 /* SelfTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = E87025ECD7FB135E3ACA50BA /* SelfTest.swift */; };
+		0DA067CB649600C0B371E1D5 /* uncrumple.wav in Resources */ = {isa = PBXBuildFile; fileRef = E2824D9B7ECA9E94BD669916 /* uncrumple.wav */; };
+		1037A444565405B5C731B078 /* pen.wav in Resources */ = {isa = PBXBuildFile; fileRef = 78A456C346705E40B8766F88 /* pen.wav */; };
+		13007749C2EF2CA45FF2F315 /* Flight.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C10E2E624B8EB854ABB551 /* Flight.swift */; };
+		1E5C69A03E465D5297A0D3E9 /* crumple2.bin in Resources */ = {isa = PBXBuildFile; fileRef = 21DDB00DC5D45B97B881D122 /* crumple2.bin */; };
+		223459880F57208BBA5947F8 /* Pile.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF54681A7886304FEAA5BDB9 /* Pile.swift */; };
+		3278A4826D9BEFB3DB796EB9 /* bin.wav in Resources */ = {isa = PBXBuildFile; fileRef = 2F52CC2EFA00413CD9CFD4AC /* bin.wav */; };
+		327D6F4F226D14EF354DDBB8 /* MenuBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0489BA6D9D7F3FA94FFC5E52 /* MenuBar.swift */; };
+		4A4A093FAC5850B1D7641289 /* InstallerArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 820068AAE5172DF1133EACF6 /* InstallerArt.swift */; };
+		4D541CF9881C7AF118653C14 /* Paper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E358986C118F1AE690E07B5 /* Paper.swift */; };
+		4E460E9C21743CCA54BA7EF4 /* NoteTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09689EF9CF09BA77329DFC97 /* NoteTextView.swift */; };
+		5E79D79D523FA2CE96E45D38 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69A6B2882BF44D08AB784B68 /* main.swift */; };
+		69CF23201BE50CF695A47846 /* ColorDots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11EF72AB9630F73BD8E3BE2E /* ColorDots.swift */; };
+		6ACF7D8DEC23188E13B253C4 /* Thrown.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEE1B54DF1684C365C410873 /* Thrown.swift */; };
+		7029A9C839623AEE5F56811C /* Dock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E012D75F0C0715D3E5E68B /* Dock.swift */; };
+		7AE179068DAEE7F8A6FCDDBD /* Desk.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43273CE41FD00AFBB0572CA1 /* Desk.swift */; };
+		863745CDC592D599445E8167 /* Trash.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18725583902C82FCF296049D /* Trash.swift */; };
+		8AEF919A3B89E3B671EBEB96 /* Shaders.txt in Resources */ = {isa = PBXBuildFile; fileRef = 3EA48218E9C4A5B3F5627244 /* Shaders.txt */; };
+		9189978A7ED07BE828727EAF /* Sound.swift in Sources */ = {isa = PBXBuildFile; fileRef = C990AD5D922B18FAA98A3906 /* Sound.swift */; };
+		9A8DB6E9241EDA4DA9E5FF6A /* smooth.wav in Resources */ = {isa = PBXBuildFile; fileRef = D2DA529E14E728E57E918787 /* smooth.wav */; };
+		B41AB3B1ECDCE2C8B9AB0833 /* crumple1.bin in Resources */ = {isa = PBXBuildFile; fileRef = CB4A2EEFC99955ACBDAB386B /* crumple1.bin */; };
+		C6BB484E2393FA473315E484 /* crumple3.bin in Resources */ = {isa = PBXBuildFile; fileRef = 9208C6869F55DA96EA31EB57 /* crumple3.bin */; };
+		CC1433722BF4337125024261 /* crumple.wav in Resources */ = {isa = PBXBuildFile; fileRef = 1B7545318EDE3978BB837BFF /* crumple.wav */; };
+		D2C2EAA36A17F52742C580E2 /* Shots.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE1B8EF7752A05EA46CC2A9D /* Shots.swift */; };
+		E3938EEE0860ED41AB717C42 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = EB18DC6BFFE3A5E75D83568D /* AppIcon.icns */; };
+		ECC31D05F3AFB83621CF48F2 /* Note.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6C016AA6D33F944B6753154 /* Note.swift */; };
+		F3DA5493DD7E43EC2897DF44 /* NoteWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD0DD2336C9CB248D60ECDA /* NoteWindow.swift */; };
+		FE0020C0547F3344076A218B /* stick.wav in Resources */ = {isa = PBXBuildFile; fileRef = F7D5BDA61A2D5515C7441FCA /* stick.wav */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0489BA6D9D7F3FA94FFC5E52 /* MenuBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBar.swift; sourceTree = "<group>"; };
+		09689EF9CF09BA77329DFC97 /* NoteTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteTextView.swift; sourceTree = "<group>"; };
+		0A2DFC4B477B97A5E48ECC83 /* Sticky.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sticky.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		11EF72AB9630F73BD8E3BE2E /* ColorDots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorDots.swift; sourceTree = "<group>"; };
+		18725583902C82FCF296049D /* Trash.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Trash.swift; sourceTree = "<group>"; };
+		1B7545318EDE3978BB837BFF /* crumple.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = crumple.wav; sourceTree = "<group>"; };
+		1DD0DD2336C9CB248D60ECDA /* NoteWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteWindow.swift; sourceTree = "<group>"; };
+		21DDB00DC5D45B97B881D122 /* crumple2.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = crumple2.bin; sourceTree = "<group>"; };
+		2F52CC2EFA00413CD9CFD4AC /* bin.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = bin.wav; sourceTree = "<group>"; };
+		3EA48218E9C4A5B3F5627244 /* Shaders.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Shaders.txt; sourceTree = "<group>"; };
+		43273CE41FD00AFBB0572CA1 /* Desk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Desk.swift; sourceTree = "<group>"; };
+		69A6B2882BF44D08AB784B68 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		6E358986C118F1AE690E07B5 /* Paper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Paper.swift; sourceTree = "<group>"; };
+		78A456C346705E40B8766F88 /* pen.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = pen.wav; sourceTree = "<group>"; };
+		820068AAE5172DF1133EACF6 /* InstallerArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstallerArt.swift; sourceTree = "<group>"; };
+		91E012D75F0C0715D3E5E68B /* Dock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dock.swift; sourceTree = "<group>"; };
+		9208C6869F55DA96EA31EB57 /* crumple3.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = crumple3.bin; sourceTree = "<group>"; };
+		A6C016AA6D33F944B6753154 /* Note.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Note.swift; sourceTree = "<group>"; };
+		BE1B8EF7752A05EA46CC2A9D /* Shots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shots.swift; sourceTree = "<group>"; };
+		C990AD5D922B18FAA98A3906 /* Sound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sound.swift; sourceTree = "<group>"; };
+		CB4A2EEFC99955ACBDAB386B /* crumple1.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = crumple1.bin; sourceTree = "<group>"; };
+		D0C10E2E624B8EB854ABB551 /* Flight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Flight.swift; sourceTree = "<group>"; };
+		D2DA529E14E728E57E918787 /* smooth.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = smooth.wav; sourceTree = "<group>"; };
+		DF54681A7886304FEAA5BDB9 /* Pile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pile.swift; sourceTree = "<group>"; };
+		E2824D9B7ECA9E94BD669916 /* uncrumple.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = uncrumple.wav; sourceTree = "<group>"; };
+		E87025ECD7FB135E3ACA50BA /* SelfTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelfTest.swift; sourceTree = "<group>"; };
+		EB18DC6BFFE3A5E75D83568D /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
+		EEE1B54DF1684C365C410873 /* Thrown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Thrown.swift; sourceTree = "<group>"; };
+		F7D5BDA61A2D5515C7441FCA /* stick.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = stick.wav; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		49EA121805147537192B6940 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0A2DFC4B477B97A5E48ECC83 /* Sticky.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		53E421CADD0B4254CC67BA96 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				EB18DC6BFFE3A5E75D83568D /* AppIcon.icns */,
+				2F52CC2EFA00413CD9CFD4AC /* bin.wav */,
+				1B7545318EDE3978BB837BFF /* crumple.wav */,
+				CB4A2EEFC99955ACBDAB386B /* crumple1.bin */,
+				21DDB00DC5D45B97B881D122 /* crumple2.bin */,
+				9208C6869F55DA96EA31EB57 /* crumple3.bin */,
+				78A456C346705E40B8766F88 /* pen.wav */,
+				3EA48218E9C4A5B3F5627244 /* Shaders.txt */,
+				D2DA529E14E728E57E918787 /* smooth.wav */,
+				F7D5BDA61A2D5515C7441FCA /* stick.wav */,
+				E2824D9B7ECA9E94BD669916 /* uncrumple.wav */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		5D5883D617EC99CA34144BF3 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				11EF72AB9630F73BD8E3BE2E /* ColorDots.swift */,
+				43273CE41FD00AFBB0572CA1 /* Desk.swift */,
+				91E012D75F0C0715D3E5E68B /* Dock.swift */,
+				D0C10E2E624B8EB854ABB551 /* Flight.swift */,
+				820068AAE5172DF1133EACF6 /* InstallerArt.swift */,
+				69A6B2882BF44D08AB784B68 /* main.swift */,
+				0489BA6D9D7F3FA94FFC5E52 /* MenuBar.swift */,
+				A6C016AA6D33F944B6753154 /* Note.swift */,
+				09689EF9CF09BA77329DFC97 /* NoteTextView.swift */,
+				1DD0DD2336C9CB248D60ECDA /* NoteWindow.swift */,
+				6E358986C118F1AE690E07B5 /* Paper.swift */,
+				DF54681A7886304FEAA5BDB9 /* Pile.swift */,
+				E87025ECD7FB135E3ACA50BA /* SelfTest.swift */,
+				BE1B8EF7752A05EA46CC2A9D /* Shots.swift */,
+				C990AD5D922B18FAA98A3906 /* Sound.swift */,
+				EEE1B54DF1684C365C410873 /* Thrown.swift */,
+				18725583902C82FCF296049D /* Trash.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		63B751E1B0D58E92B77B9252 = {
+			isa = PBXGroup;
+			children = (
+				53E421CADD0B4254CC67BA96 /* Resources */,
+				5D5883D617EC99CA34144BF3 /* Sources */,
+				49EA121805147537192B6940 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		EC4180AB7CFBE29BC8A2C0A7 /* Sticky */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E1F066A24ADE5376AB5ABC5C /* Build configuration list for PBXNativeTarget "Sticky" */;
+			buildPhases = (
+				091D83C1C43F4C715ADEB4E9 /* Sources */,
+				2B5E0A91633FDCBD65E8DF39 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Sticky;
+			packageProductDependencies = (
+			);
+			productName = Sticky;
+			productReference = 0A2DFC4B477B97A5E48ECC83 /* Sticky.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		890C102F097D4AD261DED784 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = EEA6240BDB2E94A7801717B8 /* Build configuration list for PBXProject "Sticky" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 63B751E1B0D58E92B77B9252;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 49EA121805147537192B6940 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EC4180AB7CFBE29BC8A2C0A7 /* Sticky */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2B5E0A91633FDCBD65E8DF39 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E3938EEE0860ED41AB717C42 /* AppIcon.icns in Resources */,
+				8AEF919A3B89E3B671EBEB96 /* Shaders.txt in Resources */,
+				3278A4826D9BEFB3DB796EB9 /* bin.wav in Resources */,
+				CC1433722BF4337125024261 /* crumple.wav in Resources */,
+				B41AB3B1ECDCE2C8B9AB0833 /* crumple1.bin in Resources */,
+				1E5C69A03E465D5297A0D3E9 /* crumple2.bin in Resources */,
+				C6BB484E2393FA473315E484 /* crumple3.bin in Resources */,
+				1037A444565405B5C731B078 /* pen.wav in Resources */,
+				9A8DB6E9241EDA4DA9E5FF6A /* smooth.wav in Resources */,
+				FE0020C0547F3344076A218B /* stick.wav in Resources */,
+				0DA067CB649600C0B371E1D5 /* uncrumple.wav in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		091D83C1C43F4C715ADEB4E9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				69CF23201BE50CF695A47846 /* ColorDots.swift in Sources */,
+				7AE179068DAEE7F8A6FCDDBD /* Desk.swift in Sources */,
+				7029A9C839623AEE5F56811C /* Dock.swift in Sources */,
+				13007749C2EF2CA45FF2F315 /* Flight.swift in Sources */,
+				4A4A093FAC5850B1D7641289 /* InstallerArt.swift in Sources */,
+				327D6F4F226D14EF354DDBB8 /* MenuBar.swift in Sources */,
+				ECC31D05F3AFB83621CF48F2 /* Note.swift in Sources */,
+				4E460E9C21743CCA54BA7EF4 /* NoteTextView.swift in Sources */,
+				F3DA5493DD7E43EC2897DF44 /* NoteWindow.swift in Sources */,
+				4D541CF9881C7AF118653C14 /* Paper.swift in Sources */,
+				223459880F57208BBA5947F8 /* Pile.swift in Sources */,
+				0ABA01CACD7BCC8505C41CC3 /* SelfTest.swift in Sources */,
+				D2C2EAA36A17F52742C580E2 /* Shots.swift in Sources */,
+				9189978A7ED07BE828727EAF /* Sound.swift in Sources */,
+				6ACF7D8DEC23188E13B253C4 /* Thrown.swift in Sources */,
+				863745CDC592D599445E8167 /* Trash.swift in Sources */,
+				5E79D79D523FA2CE96E45D38 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		128BE62EF130DBE7481E5D61 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.sticky.desktop;
+				SDKROOT = macosx;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		27C459734201317A269CBD9E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		40E66AABEFAC866BBD8CF979 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.sticky.desktop;
+				SDKROOT = macosx;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		B68E83B74130461CD9207F58 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		E1F066A24ADE5376AB5ABC5C /* Build configuration list for PBXNativeTarget "Sticky" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				128BE62EF130DBE7481E5D61 /* Debug */,
+				40E66AABEFAC866BBD8CF979 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EEA6240BDB2E94A7801717B8 /* Build configuration list for PBXProject "Sticky" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B68E83B74130461CD9207F58 /* Debug */,
+				27C459734201317A269CBD9E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 890C102F097D4AD261DED784 /* Project object */;
+}

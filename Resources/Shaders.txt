@@ -1,0 +1,147 @@
+#include <metal_stdlib>
+using namespace metal;
+
+struct Uniforms {
+    float4x4 rot;
+    float4 paper;       // rgb
+    float4 view;        // width, height, centre x, centre y   (points, y down)
+    float4 sheet;       // side in points, bump, crease amount, grid N
+    float4 misc;        // clip y, corner of noise, -, -
+    float4 light;       // xyz towards the light, y down
+    float4 shadow;      // offset x, offset y, half extent, height above the desk
+    float4 shadowAlpha; // tight, wide
+};
+
+struct VOut {
+    float4 pos [[position]];
+    float3 n;
+    float2 uv;
+    float2 ao;
+    float crease;
+    float rough;
+    float ball;
+    float y;
+};
+
+static float3 at(const device float4 *p, int i, int j, int N) {
+    return p[clamp(j, 0, N - 1) * N + clamp(i, 0, N - 1)].xyz;
+}
+
+vertex VOut paperVertex(uint id [[vertex_id]], const device float4 *p [[buffer(0)]],
+                        const device float4 *aux [[buffer(1)]], constant Uniforms &u [[buffer(2)]]) {
+    int N = int(u.sheet.w), i = int(id) % N, j = int(id) / N;
+    float3 n = cross(at(p, i + 1, j, N) - at(p, i - 1, j, N), at(p, i, j + 1, N) - at(p, i, j - 1, N));
+    n += 0.5 * cross(at(p, i + 1, j + 1, N) - at(p, i - 1, j - 1, N), at(p, i - 1, j + 1, N) - at(p, i + 1, j - 1, N));
+    float3 q = (u.rot * float4(p[id].xyz, 1)).xyz;
+    float2 s = u.view.zw + q.xy * u.sheet.x;
+    VOut o;
+    o.pos = float4(s.x / u.view.x * 2 - 1, 1 - s.y / u.view.y * 2, 0.5 - q.z * 0.4, 1);
+    o.n = (u.rot * float4(normalize(n), 0)).xyz;
+    o.uv = float2(i, j) / float(N - 1);
+    o.ao = float2(p[id].w, aux[id].x);
+    o.crease = aux[id].y;
+    o.rough = aux[id].z; o.ball = aux[id].w;
+    o.y = s.y;
+    return o;
+}
+
+static float hash(float2 p) { p = fract(p * float2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+static float noise(float2 p) {
+    float2 i = floor(p), f = fract(p); f = f * f * (3 - 2 * f);
+    return mix(mix(hash(i), hash(i + float2(1, 0)), f.x), mix(hash(i + float2(0, 1)), hash(i + 1), f.x), f.y);
+}
+
+// Crumpled paper is made of small flat facets that meet in sharp folds. Every cell of a
+// jittered grid is one facet with its own tilt; `edge` is 1 on the fold between two cells.
+static float2 facet(float2 p, float seed, thread float &edge) {
+    float2 c = floor(p); float d1 = 9, d2 = 9; float2 best = 0, b1 = 0, b2 = 0;
+    for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+        float2 g = c + float2(x, y);
+        float2 o = float2(hash(g + seed), hash(g.yx + seed * 1.7 + 11.3));
+        float2 r = g + o - p; float d = dot(r, r);
+        if (d < d1) { d2 = d1; b2 = b1; d1 = d; b1 = r; best = g; } else if (d < d2) { d2 = d; b2 = r; }
+    }
+    float2 dir = b2 - b1; float dist = dot(0.5 * (b1 + b2), dir / max(length(dir), 1e-4));
+    edge = 1 - smoothstep(0.0, 0.075, dist);
+    float a = hash(best * 1.31 + seed + 3.7) * 6.2832, m = 0.35 + 0.65 * hash(best + seed + 7.1);
+    // each facet is slightly bent, not perfectly flat
+    return float2(cos(a), sin(a)) * m + b1 * 0.55;
+}
+
+fragment float4 paperFragment(VOut in [[stage_in]], constant Uniforms &u [[buffer(2)]],
+                              texture2d<float> ink [[texture(0)]]) {
+    if (in.y > u.misc.x) discard_fragment();
+    constexpr sampler smp(filter::linear, mip_filter::linear, max_anisotropy(8), address::clamp_to_zero);
+    float3 n = normalize(in.n);
+    bool front = n.z >= 0;
+    if (!front) n = -n;
+    float worn = 0;
+    if (in.rough > 0.002) {
+        float sd = u.misc.y * 0.37 + 1.0; float2 p = in.uv + 0.05 * float2(noise(in.uv * 5 + sd), noise(in.uv.yx * 5 + sd + 9));
+        float2x2 r1 = float2x2(0.86, 0.5, -0.5, 0.86), r2 = float2x2(0.6, -0.8, 0.8, 0.6);
+        float e1, e2, e3;
+        float2 t = facet(p * float2(3.1, 3.7), sd, e1) * 0.24;
+        t += facet(r1 * p * float2(6.8, 5.9), sd + 5, e2) * 0.16;
+        t += facet(r2 * p * 14.0, sd + 9, e3) * 0.075;
+        n.xy += t * in.rough * mix(1.3, 2.3, in.ball);
+        worn = in.rough * (e1 * 0.55 + e2 * 0.40 + e3 * 0.14);
+    }
+    n = normalize(float3(n.xy * u.sheet.y, n.z));
+    float ao = front ? in.ao.x : in.ao.y;
+
+    float2 q = in.uv * 190 + u.misc.y;
+    float fibre = noise(q * float2(1.1, 2.6)) * 0.5 + noise(q * 3.1) * 0.3 + noise(q * 0.12) * 0.5 - 0.65;
+
+    float3 L = normalize(u.light.xyz);
+    // Matte paper: light wraps around folds and scatters, there is no gloss at all.
+    float lit = max(0.0, dot(n, L) + 0.55) / (L.z + 0.55);     // 1 on a flat sheet
+    float shade = (0.62 + 0.38 * lit) * mix(0.60, 1.0, ao);
+    shade = min(shade, 1.0 + 0.35 * (shade - 1.0));             // folds facing the light barely brighten
+    shade += fibre * (0.030 + 0.045 * in.rough);
+
+    float3 base = u.paper.rgb;
+    if (!front) base = mix(base, float3(dot(base, float3(0.3, 0.6, 0.1))), 0.10) * 1.01;
+    base = mix(base, float3(1), saturate(in.crease * 0.05 + worn * 0.10));   // worn fibres along folds
+
+    float dark = max(0.0, 1 - shade), bright = max(0.0, shade - 1);
+    // light scattered inside the paper keeps its shadows warm and saturated
+    float3 c = pow(base, float3(1 + dark * 0.6)) * (1 - dark) * mix(float3(1), float3(1.08, 1.0, 0.96), saturate(dark * 1.6));
+    c *= 1 + bright * 0.5;
+
+    float4 t = ink.sample(smp, in.uv);
+    if (t.a > 0.001) {
+        float3 inkCol = t.rgb / t.a;
+        float wear = 1 - saturate(worn * 0.45 + in.crease * 0.1);
+        float a = t.a * (0.94 + fibre * 0.25) * wear * (front ? 1.0 : 0.10);
+        c = mix(c, inkCol * mix(0.55, 1.0, saturate(shade)), saturate(a));
+    }
+    return float4(saturate(c), 1);
+}
+
+// --- soft shadow -----------------------------------------------------------
+struct SOut { float4 pos [[position]]; float2 uv; float y; };
+
+vertex SOut shadowVertex(uint id [[vertex_id]], const device float4 *p [[buffer(0)]], constant Uniforms &u [[buffer(2)]]) {
+    float3 q = (u.rot * float4(p[id].xyz, 1)).xyz;
+    float2 off = -0.75 * u.light.xy / u.light.z * max(q.z, -0.02);
+    SOut o; o.uv = 0; o.y = 0;
+    float2 s = (q.xy + off) * u.sheet.x / u.shadow.z;
+    o.pos = float4(s.x, -s.y, 0.5, 1);
+    return o;
+}
+fragment float4 shadowFragment(SOut in [[stage_in]]) { return float4(1); }
+
+vertex SOut shadowQuadVertex(uint id [[vertex_id]], constant Uniforms &u [[buffer(2)]]) {
+    float2 c = float2(id & 1, id >> 1);
+    float2 s = u.view.zw + u.shadow.xy + (c * 2 - 1) * u.shadow.z;
+    SOut o; o.uv = c; o.y = s.y;
+    o.pos = float4(s.x / u.view.x * 2 - 1, 1 - s.y / u.view.y * 2, 0.999, 1);
+    return o;
+}
+fragment float4 shadowQuadFragment(SOut in [[stage_in]], constant Uniforms &u [[buffer(2)]],
+                                   texture2d<float> tight [[texture(0)]], texture2d<float> wide [[texture(1)]]) {
+    if (in.y > u.misc.x) discard_fragment();
+    constexpr sampler smp(filter::linear, address::clamp_to_edge);
+    float a = 1 - (1 - tight.sample(smp, in.uv).r * u.shadowAlpha.x) * (1 - wide.sample(smp, in.uv).r * u.shadowAlpha.y);
+    return float4(float3(0.10, 0.07, 0.03) * a, a);
+}

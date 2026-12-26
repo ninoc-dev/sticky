@@ -1,0 +1,9 @@
+build/
+.DS_Store
+xcuserdata/
+*.xcworkspace/
+# drafts that the app does not need
+Design/icon/candidates/
+Design/reference/
+# full quality video, too large for the repository
+Demo/
