@@ -37,7 +37,8 @@ random.seed(2)
 n = int(.22 * R); x = [random.uniform(-1, 1) * math.exp(-i / (.018 * R)) + .9 * math.sin(2 * math.pi * (150 - 200 * i / R) * i / R) * math.exp(-i / (.045 * R)) for i in range(n)]
 save("bin", [a + b * .5 for a, b in zip(band(x, 60, 1800), crackle(.22, 30, lambda t: (1 - t) ** 2, .1, 5))], .7)
 n = int(.34 * R); x = band([random.uniform(-1, 1) for _ in range(n)], 1800, 6000)
-save("pen", [v * (min(1, i / 900) * max(0, 1 - i / n) ** .6) * (0 if .09 * R < i < .12 * R else 1) * (.7 + .3 * math.sin(i / R * 160)) for i, v in enumerate(x)], .22)
+m = int(.30 * R)     # one stroke through the words; as long as the line takes to draw
+save("pen", [v * min(1, i / 900) * min(1, (m - i) / (.09 * R)) * (.7 + .3 * math.sin(i / R * 160)) for i, v in enumerate(x[:m])], .22)
 n = int(.12 * R); x = band([random.uniform(-1, 1) for _ in range(n)], 200, 2600)
 save("stick", [v * math.exp(-i / (.02 * R)) * min(1, i / 120) for i, v in enumerate(x)], .4)
 n = int(.95 * R); x = band([random.uniform(-1, 1) for _ in range(n)], 900, 4200)

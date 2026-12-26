@@ -14,6 +14,12 @@ final class NoteTextView: NSTextView {
     var full: () -> Void = {}
     /// Progress of a pen stroke per paragraph index, while it is being drawn.
     var strokes: [Int: CGFloat] = [:]
+    static let tickPart: CGFloat = 0.3      // of the pen's time goes to the tick, the rest to crossing out
+    /// Whether there is anything to cross out in this line.
+    func hasWords(_ line: Int) -> Bool {
+        let all = string.split(separator: "\n", omittingEmptySubsequences: false)
+        return all.indices.contains(line) && all[line].contains { !$0.isWhitespace && $0 != Mark.open && $0 != Mark.done }
+    }
     var ticked: (Int) -> Void = { _ in }
     var caretOn = false
     private(set) var fontSize: CGFloat = 17
@@ -351,10 +357,10 @@ final class NoteTextView: NSTextView {
             let t = strokes[c.paragraph] ?? 1
             // tick first, then the pen crosses the words out
             ink.withAlphaComponent(0.88).setFill()
-            Self.penTick(c.rect, seed: c.paragraph * 5 + 11, progress: min(1, t / 0.3)).fill()
+            Self.penTick(c.rect, seed: c.paragraph * 5 + 11, progress: min(1, t / Self.tickPart)).fill()
 
             let para = paragraph(c.location), g = lm.glyphRange(forCharacterRange: NSRange(location: c.location + 1, length: max(0, para.length - 1)), actualCharacterRange: nil)
-            guard g.length > 0, t > 0.3 else { continue }
+            guard g.length > 0, t > Self.tickPart else { continue }
             var rows: [NSRect] = []
             lm.enumerateLineFragments(forGlyphRange: g) { frag, _, _, lineGlyphs, _ in
                 // cross out words only, not the spaces or line break after them
@@ -364,7 +370,7 @@ final class NoteTextView: NSTextView {
                 let part = lm.glyphRange(forCharacterRange: chars, actualCharacterRange: nil), box = lm.boundingRect(forGlyphRange: part, in: tc)
                 if box.width > 2 { rows.append(NSRect(x: box.minX, y: frag.minY, width: box.width, height: frag.height)) }
             }
-            var left = (t - 0.3) / 0.7 * CGFloat(max(1, rows.count))
+            var left = (t - Self.tickPart) / (1 - Self.tickPart) * CGFloat(max(1, rows.count))
             ink.withAlphaComponent(0.75).setStroke()
             for (i, row) in rows.enumerated() where left > 0 {
                 let y = row.minY + row.height * 0.60, l = Self.penLine(from: NSPoint(x: row.minX - 1, y: y + 0.8), to: NSPoint(x: row.maxX + 1, y: y - 0.8), seed: c.paragraph * 7 + i, progress: min(1, left))

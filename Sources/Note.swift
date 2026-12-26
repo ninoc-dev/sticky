@@ -28,6 +28,8 @@ struct Note: Codable, Identifiable {
     var x: Double = 0, y: Double = 0 // lower left corner of the paper, screen coordinates
 
     static let side: CGFloat = 190
+    static let gap: CGFloat = 24            // between neighbours; a paper tab fits in it
+    static let edge: CGFloat = 22           // to the edge of the screen
     static let ironed: Float = 0.26
 
     var lines: [Substring] { text.split(separator: "\n", omittingEmptySubsequences: false) }

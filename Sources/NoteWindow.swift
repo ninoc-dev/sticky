@@ -34,6 +34,7 @@ final class NoteController: NSObject, NSWindowDelegate {
     var busy = false
     private var held = false
     private var carried = false
+    private var straight: (x: CGFloat?, y: CGFloat?) = (nil, nil)   // where a drag is snapped to
 
     init(_ note: Note, desk: Desk) {
         self.note = note; self.desk = desk
@@ -60,7 +61,28 @@ final class NoteController: NSObject, NSWindowDelegate {
     var screen: NSScreen { NSScreen.screens.max { a, b in area(a) < area(b) } ?? NSScreen.main! }
     private func area(_ s: NSScreen) -> CGFloat { let r = s.frame.intersection(paperFrame); return r.width * r.height }
 
-    func move(to p: NSPoint) { settle(at: p); placeWindow(p) }
+    func move(to p: NSPoint) { view.stopSliding(); settle(at: p); placeWindow(p) }
+    /// The note belongs to its new place at once, and the paper slides there.
+    func glide(to p: NSPoint, after delay: Float = 0) {
+        let now = currentPaper.origin
+        settle(at: p); view.slide(from: NSPoint(x: now.x - p.x, y: now.y - p.y), after: delay)
+    }
+    /// Follows the hand. While snapping, the paper slides over to a straight place near by and stays
+    /// there until the hand has gone further.
+    func drag(to p: NSPoint, snapping: Bool) {
+        let s = snapping ? desk.snap(self, at: p) : (x: nil, y: nil)
+        let goal = NSPoint(x: s.x ?? p.x, y: s.y ?? p.y), now = currentPaper.origin
+        func same(_ a: CGFloat?, _ b: CGFloat?) -> Bool { a == nil ? b == nil : b.map { abs($0 - a!) < 0.5 } ?? false }
+        let newX = !same(s.x, straight.x), newY = !same(s.y, straight.y)
+        settle(at: goal)
+        if newX || newY {
+            view.slide(fromX: newX ? now.x - goal.x : nil, y: newY ? now.y - goal.y : nil)
+            if newX && s.x != nil || newY && s.y != nil { NSHapticFeedbackManager.defaultPerformer.perform(.alignment, performanceTime: .now) }
+        }
+        straight = s
+        placeWindow(view.slidPlace(goal))
+    }
+    func dragEnded() { straight = (nil, nil) }
     /// Where the note belongs, as opposed to where its window is while it is being carried.
     func settle(at p: NSPoint) { note.x = p.x; note.y = p.y }
     func placeWindow(_ p: NSPoint) {
@@ -127,7 +149,7 @@ final class NoteController: NSObject, NSWindowDelegate {
         guard !busy else { return nil }
         busy = true
         stopEditing(giveBackKeyboard: true)
-        view.hideTabs(); _ = view.freshInk()
+        view.stopSliding(); view.hideTabs(); _ = view.freshInk()
         return view.scene()
     }
     /// The throw failed: back to the desk as if nothing happened.
@@ -147,6 +169,8 @@ final class NoteView: NSView {
     private var lastTime: CFTimeInterval = 0
     private var curl = Spring(1), lift = Spring(0), height = Spring(0)
     private var size = Spring(1), turn = Spring(0)
+    private var slideX = NoteView.slider, slideY = NoteView.slider, slideDelay: Float = 0   // how far the paper is from where it belongs
+    private static var slider: Spring { var s = Spring(0); s.stiffness = 260; s.damping = 28; return s }
     var scale: Float { size.value }
     private var ironing: (Float, () -> Void)?
     private var caret: Timer?
@@ -169,7 +193,7 @@ final class NoteView: NSView {
         let m = NoteController.margin, i = NoteTextView.inset, a = NoteTextView.area
         text.frame = NSRect(x: m.left + i.x, y: m.bottom + Note.side - i.y - a.height, width: a.width, height: a.height)
         addSubview(text)
-        text.ticked = { [weak self] _ in Sound.pen.play(); self?.wake() }
+        text.ticked = { [weak self] _ in self?.wake() }
         text.full = { [weak self] in self?.curl.speed += 9; self?.wake() }
         addTrackingArea(NSTrackingArea(rect: bounds, options: [.activeAlways, .mouseEnteredAndExited, .mouseMoved, .cursorUpdate], owner: self))
         setAccessibilityElement(true); setAccessibilityRole(.group)
@@ -216,8 +240,14 @@ final class NoteView: NSView {
         let dt = Float(lastTime == 0 ? 1.0 / 60 : min(1.0 / 20, l.timestamp - lastTime)); lastTime = l.timestamp
         curl.step(dt); lift.step(dt); height.step(dt); size.step(dt); turn.step(dt)
         var moving = !(curl.resting && lift.resting && height.resting && size.resting && turn.resting)
+        if isSliding {
+            if slideDelay > 0 { slideDelay -= dt } else { slideX.step(dt); slideY.step(dt) }
+            if let c = controller { c.placeWindow(slidPlace(NSPoint(x: c.note.x, y: c.note.y))) }
+            if isSliding { moving = true } else { reach() }
+        }
         for (k, v) in text.strokes {
-            let n = v + CGFloat(dt) / 0.42
+            let n = v + CGFloat(dt) / 0.42, line = NoteTextView.tickPart
+            if v <= line, n > line, text.hasWords(k) { Sound.pen.play() }     // the tick itself is silent, only the line is heard
             text.strokes[k] = n >= 1 ? nil : n; inkDirty = true; moving = true
         }
         if let (t, done) = ironing {
@@ -242,6 +272,16 @@ final class NoteView: NSView {
         updateCurl(); window?.invalidateCursorRects(for: self); wake()
     }
 
+    var isSliding: Bool { !(slideX.resting && slideY.resting) }
+    func slidPlace(_ p: NSPoint) -> NSPoint { NSPoint(x: p.x + CGFloat(slideX.value), y: p.y + CGFloat(slideY.value)) }
+    func slide(from d: NSPoint, after delay: Float) { slide(fromX: d.x, y: d.y); slideDelay = delay }
+    func slide(fromX x: CGFloat?, y: CGFloat?) {
+        slideDelay = 0
+        if let x { slideX.value = Float(x) }; if let y { slideY.value = Float(y) }
+        wake()
+    }
+    func stopSliding() { slideX = Self.slider; slideY = Self.slider; slideDelay = 0 }
+
     var isMoving: Bool { !(curl.resting && lift.resting && height.resting) }
     func press() { height.value = 14; height.target = 0; lift.value = 0.25; lift.target = 0; curl.speed += 6; Sound.stick.play(); wake() }
     func lookUp() { lift.speed += 2.2; curl.speed += 5; wake() }
@@ -260,7 +300,7 @@ final class NoteView: NSView {
     func gather(scale: Float, turn t: Float) {
         size.stiffness = 230; size.damping = scale < 1 ? 26 : 23; turn.stiffness = 200; turn.damping = 20
         size.target = scale; turn.target = t
-        if scale < 1 { hideTabs(); lift.target = 0.1; height.target = 6; curl.target = 1.2 } else { picked = false; updateCurl(); updateTabs() }
+        if scale < 1 { hideTabs(); lift.target = 0.1; height.target = 6; curl.target = 1.2 } else { updateCurl(); updateTabs() }
         wake()
     }
 
@@ -273,6 +313,7 @@ final class NoteView: NSView {
         if picked.count > 1, picker.contains(c) {
             // the actions ask again who is picked, because a tab can outlive a change of the selection
             if picker.carrier === c {
+                if c.desk.canTidy { want.append(("tidy \(picked.count)", { [weak c] in c?.desk.tidyPicked() })) }
                 let n = picked.filter(\.needsSmoothing).count
                 if n > 0 { want.append((n == picked.count ? "smooth all \(n)" : "smooth \(n)", { [weak c] in c?.desk.smoothPicked() })) }
                 want.append(("toss all \(picked.count)", { [weak c] in if let d = c?.desk { d.toss(d.picker.picked) } }))
@@ -364,23 +405,33 @@ final class NoteView: NSView {
         guard let c = controller, let w = window, !c.busy else { return }
         let p = convert(e.locationInWindow, from: nil)
         if let t = tab(at: p) { t.action(); return }
-        let from = NSEvent.mouseLocation, origin = NSPoint(x: c.note.x, y: c.note.y)
-        var dragging = false, pile: Pile?
+        let from = NSEvent.mouseLocation, home = NSPoint(x: c.note.x, y: c.note.y)
+        var dragging = false, pile: Pile?, origin = home, command = -1.0
         let desk = c.desk, add = !e.modifierFlags.intersection([.shift, .command]).isEmpty
-        while let n = w.nextEvent(matching: [.leftMouseDragged, .leftMouseUp]) {
-            let m = NSEvent.mouseLocation, d = NSPoint(x: m.x - from.x, y: m.y - from.y)
-            if n.type == .leftMouseUp { break }
-            if !dragging, hypot(d.x, d.y) > 3 {
-                dragging = true
-                if add, !desk.picker.contains(c) { desk.picker.toggle(c) }
-                if desk.picker.contains(c), desk.picker.picked.count > 1 { pile = desk.pickUp(c, at: from) }
-                else { desk.picker.set([]); lift.target = 0.32; height.target = 7; curl.target = 1.5; c.held(true); wake() }
-            }
-            if let pile { pile.move(to: m) } else if dragging { c.move(to: NSPoint(x: origin.x + d.x, y: origin.y + d.y)) }
+        // ⌘ counts a moment longer, so it does not matter which is let go first, the key or the button
+        func snapping() -> Bool {
+            let now = CACurrentMediaTime()
+            if NSEvent.modifierFlags.contains(.command) { command = now }
+            return now - command < 0.2
         }
-        if let pile { desk.letGo(pile, at: NSEvent.mouseLocation); return }
+        while true {
+            // ⌘ can also be pressed while the hand holds still, and nobody tells us
+            let n = w.nextEvent(matching: [.leftMouseDragged, .leftMouseUp], until: dragging ? Date(timeIntervalSinceNow: 1.0 / 30) : .distantFuture, inMode: .eventTracking, dequeue: true)
+            let m = NSEvent.mouseLocation, d = NSPoint(x: m.x - from.x, y: m.y - from.y)
+            if n?.type == .leftMouseUp { break }
+            if !dragging, hypot(d.x, d.y) > 3 {
+                dragging = true; origin = c.currentPaper.origin
+                if e.modifierFlags.contains(.shift), !desk.picker.contains(c) { desk.picker.toggle(c) }
+                if desk.picker.contains(c), desk.picker.picked.count > 1 { pile = desk.pickUp(c, at: from) }
+                else { if !desk.picker.contains(c) { desk.picker.set([]) }; lift.target = 0.32; height.target = 7; curl.target = 1.5; c.held(true); wake() }
+            }
+            let snap = snapping()
+            if let pile { pile.move(to: m) } else if dragging { c.drag(to: NSPoint(x: origin.x + d.x, y: origin.y + d.y), snapping: snap) }
+        }
+        if let pile { desk.letGo(pile, at: NSEvent.mouseLocation, snapping: snapping()); return }
         if dragging {
-            if desk.isBin(NSEvent.mouseLocation) { c.settle(at: origin); c.toss(); return }
+            c.dragEnded()
+            if desk.isBin(NSEvent.mouseLocation) { c.settle(at: home); c.toss(); return }
             c.held(false); updateCurl(); Sound.stick.play(); desk.changed(); wake(); return
         }
         if add { desk.picker.toggle(c); return }
@@ -404,6 +455,7 @@ final class NoteView: NSView {
         let picked = c.desk.picker.picked, group = picked.count > 1 && c.desk.picker.contains(c), those = group ? picked : [c]
         let row = NSMenuItem(title: "Paper", action: nil, keyEquivalent: ""); m.addItem(row)
         m.addItem(.separator())
+        if group, c.desk.canTidy { add("Tidy Up \(picked.count) Notes") { c.desk.tidyPicked() } }
         let flat = those.filter(\.needsSmoothing).count
         if flat > 0 { add(flat == 1 ? "Smooth Out" : "Smooth Out \(flat) Notes") { if group { c.desk.smoothPicked() } else { c.smoothOut() } } }
         if group { add("Crumple and Throw Away \(picked.count) Notes") { c.desk.toss(picked) } }

@@ -61,10 +61,10 @@ final class Desk: NSObject, NSApplicationDelegate {
 
     /// Top right corner first, then down the edge, then the next column.
     private func freeSpot(on s: NSScreen) -> NSPoint {
-        let v = s.visibleFrame, step = Note.side + 26
-        var x = v.maxX - Note.side - 22
+        let v = s.visibleFrame, step = Align.step
+        var x = v.maxX - Note.side - Note.edge
         while x > v.minX {
-            var y = v.maxY - Note.side - 22
+            var y = v.maxY - Note.side - Note.edge
             while y > v.minY {
                 let r = NSRect(x: x, y: y, width: Note.side, height: Note.side)
                 if !notes.contains(where: { $0.paperFrame.insetBy(dx: 6, dy: 6).intersects(r) }) { return r.origin }
@@ -82,6 +82,36 @@ final class Desk: NSObject, NSApplicationDelegate {
         n.x = min(max(n.x, v.minX + 10), v.maxX - Note.side - 10); n.y = min(max(n.y, v.minY + 10), v.maxY - Note.side - 10)
     }
     @objc private func screensChanged() { for c in notes { var n = c.note; keepOnScreen(&n); c.move(to: NSPoint(x: n.x, y: n.y)) } }
+
+    // MARK: straight next to each other
+
+    private func hanging(on s: NSScreen, but those: [NoteController]) -> [NSRect] {
+        notes.filter { c in !c.busy && !those.contains { $0 === c } && s.frame.intersects(c.paperFrame) }.map(\.paperFrame)
+    }
+    /// The straight place near `p` for a note in the hand, as far as there is one.
+    func snap(_ c: NoteController, at p: NSPoint) -> (x: CGFloat?, y: CGFloat?) {
+        let r = NSRect(origin: p, size: c.paperFrame.size), s = screen(at: NSPoint(x: r.midX, y: r.midY))
+        let d = Align.snap([r], to: hanging(on: s, but: [c]), in: s.visibleFrame)
+        return (d.x.map { p.x + $0 }, d.y.map { p.y + $0 })
+    }
+
+    /// Where the picked notes would go; only those that are not there yet.
+    private var tidying: [(note: NoteController, to: NSPoint)] {
+        let picked = picker.picked.filter { !$0.busy }
+        return Dictionary(grouping: picked, by: \.screen).flatMap { s, group in
+            zip(group, Align.grid(group.map(\.paperFrame), around: hanging(on: s, but: group), in: s.visibleFrame)).map { ($0, $1) }
+        }.filter { hypot($0.note.note.x - $0.to.x, $0.note.note.y - $0.to.y) > 1 }
+    }
+    var canTidy: Bool { !tidying.isEmpty }
+    /// Slides the picked notes into even rows, one shortly after the other from the top left.
+    func tidyPicked() {
+        let all = tidying.sorted { $0.to.x - $0.to.y < $1.to.x - $1.to.y }
+        guard !all.isEmpty else { return }
+        for (i, a) in all.enumerated() { a.note.glide(to: a.to, after: Float(i) * 0.035) }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.26 + Double(all.count) * 0.035) { Sound.stick.play() }
+        picker.picked.forEach { $0.view.updateTabs() }
+        changed()
+    }
 
     // MARK: into the Trash
 
@@ -131,12 +161,19 @@ final class Desk: NSObject, NSApplicationDelegate {
         func far(_ n: NoteController) -> Double { hypot(n.note.x - c.note.x, n.note.y - c.note.y) }
         let all = [c] + picker.picked.filter { $0 !== c }.sorted { far($0) < far($1) }
         all.forEach { $0.stopEditing() }
-        return Pile(all, mouse: p) { [weak self] in Sound.stick.play(); self?.changed() }
+        return Pile(all, mouse: p) { [weak self] in
+            Sound.stick.play(); self?.changed()
+            all.forEach { $0.view.updateTabs() }
+        }
     }
 
-    func letGo(_ pile: Pile, at p: NSPoint) {
-        picker.set([])
-        if isBin(p) { toss(pile.drop()) } else { pile.spread(on: screen(at: p)); changed() }
+    func letGo(_ pile: Pile, at p: NSPoint, snapping: Bool = false) {
+        // like files, the notes stay picked where they are put down
+        if isBin(p) { picker.set([]); toss(pile.drop()) } else {
+            let s = screen(at: p)
+            pile.spread(on: s) { [self] frames in snapping ? Align.snap(frames, to: hanging(on: s, but: pile.notes), in: s.visibleFrame) : (nil, nil) }
+            changed()
+        }
     }
 
     private func screen(at p: NSPoint) -> NSScreen { NSScreen.screens.first { $0.frame.contains(p) } ?? NSScreen.main! }

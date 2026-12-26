@@ -9,7 +9,9 @@ The notes stick to the desktop, under all your windows. There is no app window t
 - Press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>N</kbd> anywhere for a new note and start typing. Each line is a checklist item, and Return adds the next one.
 - Click a circle to tick it off. When everything is ticked, the note offers to be tossed.
 - Right-click for eight paper colours.
-- Drag a box on the desktop, or ⇧-click, to pick several notes. Grab one and they gather into a stack. Let go and they return to the same arrangement.
+- Drag a box on the desktop, or ⇧-click, to pick several notes. Grab one and they gather into a stack. Let go and they return to the same arrangement, still picked.
+- Hold <kbd>⌘</kbd> while you drag a note and it lines up with its neighbours, evenly spaced. Without <kbd>⌘</kbd> it stays exactly where you put it.
+- Pick several notes and choose **tidy** to slide them into a neat square, right where they are.
 - Drop notes on the Trash in the Dock. If your Dock is hidden, drop them at the bottom edge of the screen.
 - In the Trash, each note is a file that looks like its crumpled paper. Drag it back to the desktop and it unfolds, creases and all.
 - <kbd>⌃</kbd><kbd>⌥</kbd><kbd>Z</kbd> brings back everything from the last throw. Press it again for the throw before that.
@@ -68,6 +70,7 @@ It signs with your own certificate if you have one, so macOS remembers the permi
 | [`NoteWindow.swift`](Sources/NoteWindow.swift) | one note, its mouse handling and tabs |
 | [`NoteTextView.swift`](Sources/NoteTextView.swift) | typing and handwriting |
 | [`Paper.swift`](Sources/Paper.swift), [`Shaders.txt`](Resources/Shaders.txt) | the paper itself |
+| [`Align.swift`](Sources/Align.swift) | lining notes up and tidying them |
 | [`Pile.swift`](Sources/Pile.swift) | picking and carrying several notes |
 | [`SelfTest.swift`](Sources/SelfTest.swift) | plays through the app and logs what happened |
 

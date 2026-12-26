@@ -25,9 +25,10 @@ final class Pile: NSObject {
     init(_ notes: [NoteController], mouse p: NSPoint, settled: @escaping () -> Void) {
         grabbedAt = SIMD2(Double(p.x), Double(p.y)); mouse = grabbedAt; self.settled = settled
         sheets = notes.enumerated().map { i, n in
-            let f = n.paperFrame, c = SIMD2(Double(f.midX), Double(f.midY))
+            let f = n.paperFrame, c = SIMD2(Double(f.midX), Double(f.midY)), now = n.currentPaper
+            n.view.stopSliding()
             let a = Double(i) * 2.4 + 0.6, r = i == 0 ? 0 : 3.5 + Double(min(i, 5)) * 1.3
-            return Sheet(note: n, home: c, at: c, target: c, nudge: SIMD2(cos(a) * r, sin(a) * r - Double(min(i, 6)) * 1.5),
+            return Sheet(note: n, home: c, at: SIMD2(Double(now.midX), Double(now.midY)), target: c, nudge: SIMD2(cos(a) * r, sin(a) * r - Double(min(i, 6)) * 1.5),
                          turn: i == 0 ? -0.02 : Float(sin(a * 1.7)) * 0.13)
         }
         super.init()
@@ -40,12 +41,15 @@ final class Pile: NSObject {
     func move(to p: NSPoint) { mouse = SIMD2(Double(p.x), Double(p.y)) }
 
     /// Lets go: the arrangement moves as a whole, and stays on the screen as a whole.
-    func spread(on screen: NSScreen) {
+    /// `straighten` may shift it a little so it lines up with the notes around it.
+    func spread(on screen: NSScreen, straighten: ([NSRect]) -> (x: CGFloat?, y: CGFloat?) = { _ in (nil, nil) }) {
         var d = mouse - grabbedAt
         let v = screen.visibleFrame, h = Double(Note.side) / 2 + 6
         let lo = sheets.reduce(SIMD2(1e9, 1e9)) { simd_min($0, $1.home) }, hi = sheets.reduce(SIMD2(-1e9, -1e9)) { simd_max($0, $1.home) }
         func fit(_ d: Double, _ lo: Double, _ hi: Double, _ a: Double, _ b: Double) -> Double { hi - lo > b - a ? d : min(max(d, a - lo), b - hi) }
         d.x = fit(d.x, lo.x, hi.x, v.minX + h, v.maxX - h); d.y = fit(d.y, lo.y, hi.y, v.minY + h, v.maxY - h)
+        let more = straighten(sheets.map { NSRect(x: $0.home.x + d.x - Note.side / 2, y: $0.home.y + d.y - Note.side / 2, width: Note.side, height: Note.side) })
+        d += SIMD2(Double(more.x ?? 0), Double(more.y ?? 0))
         for i in sheets.indices {
             sheets[i].target = sheets[i].home + d; sheets[i].delay = 0.001 + Double(i) * 0.03
             sheets[i].note.settle(at: NSPoint(x: sheets[i].target.x - Note.side / 2, y: sheets[i].target.y - Note.side / 2))

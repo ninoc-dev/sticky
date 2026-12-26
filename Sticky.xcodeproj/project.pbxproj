@@ -32,6 +32,7 @@
 		CC1433722BF4337125024261 /* crumple.wav in Resources */ = {isa = PBXBuildFile; fileRef = 1B7545318EDE3978BB837BFF /* crumple.wav */; };
 		D2C2EAA36A17F52742C580E2 /* Shots.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE1B8EF7752A05EA46CC2A9D /* Shots.swift */; };
 		E3938EEE0860ED41AB717C42 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = EB18DC6BFFE3A5E75D83568D /* AppIcon.icns */; };
+		E6D5C92D81B30DB8F2872585 /* Align.swift in Sources */ = {isa = PBXBuildFile; fileRef = 198A046B9A9C12B87957E892 /* Align.swift */; };
 		ECC31D05F3AFB83621CF48F2 /* Note.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6C016AA6D33F944B6753154 /* Note.swift */; };
 		F3DA5493DD7E43EC2897DF44 /* NoteWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD0DD2336C9CB248D60ECDA /* NoteWindow.swift */; };
 		FE0020C0547F3344076A218B /* stick.wav in Resources */ = {isa = PBXBuildFile; fileRef = F7D5BDA61A2D5515C7441FCA /* stick.wav */; };
@@ -43,6 +44,7 @@
 		0A2DFC4B477B97A5E48ECC83 /* Sticky.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sticky.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		11EF72AB9630F73BD8E3BE2E /* ColorDots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorDots.swift; sourceTree = "<group>"; };
 		18725583902C82FCF296049D /* Trash.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Trash.swift; sourceTree = "<group>"; };
+		198A046B9A9C12B87957E892 /* Align.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Align.swift; sourceTree = "<group>"; };
 		1B7545318EDE3978BB837BFF /* crumple.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = crumple.wav; sourceTree = "<group>"; };
 		1DD0DD2336C9CB248D60ECDA /* NoteWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteWindow.swift; sourceTree = "<group>"; };
 		21DDB00DC5D45B97B881D122 /* crumple2.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = crumple2.bin; sourceTree = "<group>"; };
@@ -99,6 +101,7 @@
 		5D5883D617EC99CA34144BF3 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
+				198A046B9A9C12B87957E892 /* Align.swift */,
 				11EF72AB9630F73BD8E3BE2E /* ColorDots.swift */,
 				43273CE41FD00AFBB0572CA1 /* Desk.swift */,
 				91E012D75F0C0715D3E5E68B /* Dock.swift */,
@@ -206,6 +209,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E6D5C92D81B30DB8F2872585 /* Align.swift in Sources */,
 				69CF23201BE50CF695A47846 /* ColorDots.swift in Sources */,
 				7AE179068DAEE7F8A6FCDDBD /* Desk.swift in Sources */,
 				7029A9C839623AEE5F56811C /* Dock.swift in Sources */,
@@ -235,13 +239,13 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGNING_ALLOWED = NO;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				INFOPLIST_FILE = Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = app.sticky.desktop;
 				SDKROOT = macosx;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
@@ -311,13 +315,13 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGNING_ALLOWED = NO;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				INFOPLIST_FILE = Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = app.sticky.desktop;
 				SDKROOT = macosx;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
